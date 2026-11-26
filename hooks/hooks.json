@@ -1,0 +1,16 @@
+{
+	"description": "Jira house rules for the jira-ticket skill. They apply to every Jira create, edit and link, also from the main thread.",
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "mcp__claude_ai_Atlassian__(createJiraIssue|editJiraIssue|createIssueLink)",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/jira-house-rules.py\""
+					}
+				]
+			}
+		]
+	}
+}
