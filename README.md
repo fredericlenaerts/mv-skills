@@ -4,7 +4,8 @@ Claude Code skills for Mobile Vikings processes: Jira, Confluence and the FE
 board. The repo is a plugin and a one-plugin marketplace. It is private.
 
 The general coding skills are in `fredericlenaerts/coding-skills`. A skill here
-can call a skill there, such as `coding-skills:grill`. Install both.
+can call a skill there: `start-ticket` uses `coding-skills:grill` and
+`coding-skills:tdd`. Install both.
 
 ## Install
 
@@ -17,6 +18,7 @@ can call a skill there, such as `coding-skills:grill`. Install both.
 
 | Skill | Use |
 |---|---|
+| `start-ticket` | Start an FE ticket: read its FEAT, PP and Confluence requirements, map the criteria onto the code, grill the open decisions, write a spec, then build it with `coding-skills:tdd`. |
 | `jira-ticket` | Create or update a ticket on the Mobile Vikings FE board in house style, with a duplicate search and a checked write. |
 
 Each skill starts its own subagents from `agents/`. A plugin agent is named
