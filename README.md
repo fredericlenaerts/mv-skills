@@ -1,7 +1,8 @@
 # mv-skills
 
 Claude Code skills for Mobile Vikings processes: Jira, Confluence and the FE
-board. The repo is a plugin and a one-plugin marketplace. It is private.
+board. The repo is a plugin. It is private. The marketplace that lists it is
+`fredericlenaerts/claude-marketplace`.
 
 The general coding skills are in `fredericlenaerts/coding-skills`. A skill here
 can call a skill there: `start-ticket` uses `coding-skills:grill` and
@@ -10,8 +11,8 @@ can call a skill there: `start-ticket` uses `coding-skills:grill` and
 ## Install
 
 ```
-/plugin marketplace add fredericlenaerts/mv-skills
-/plugin install mv-skills@fredericlenaerts-mv
+/plugin marketplace add fredericlenaerts/claude-marketplace
+/plugin install mv-skills@fredericlenaerts
 ```
 
 ## Skills
