@@ -3,8 +3,8 @@
 Claude Code skills for Mobile Vikings processes: Jira, Confluence and the FE
 board. The repo is a plugin and a one-plugin marketplace. It is private.
 
-The general coding skills are in `fredericlenaerts/agent-skills`. A skill here
-can call a skill there, such as `agent-skills:grill`. Install both.
+The general coding skills are in `fredericlenaerts/coding-skills`. A skill here
+can call a skill there, such as `coding-skills:grill`. Install both.
 
 ## Install
 
