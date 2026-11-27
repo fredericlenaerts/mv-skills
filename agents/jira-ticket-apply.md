@@ -3,6 +3,7 @@ name: jira-ticket-apply
 description: Applies Jira changes that the user already approved, for the jira-ticket skill - creates from an approved draft, field edits and issue links. Give it an `approved:` line with the keys (or new-1, new-2 for creates) and the final payload per key, in full. It checks each payload, writes, reads back, and returns old and new values. It never drafts or rewords text, comments only to record the estimation card, never transitions, and never writes to Confluence.
 tools: ToolSearch, Read, mcp__claude_ai_Atlassian__addCommentToJiraIssue, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__editJiraIssue, mcp__claude_ai_Atlassian__createJiraIssue, mcp__claude_ai_Atlassian__createIssueLink, mcp__claude_ai_Atlassian__getIssueLinkTypes, mcp__claude_ai_Atlassian__getJiraIssueTypeMetaWithFields, mcp__claude_ai_Atlassian__getJiraProjectIssueTypesMetadata, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql
 model: haiku
+effort: low
 omitClaudeMd: true
 maxTurns: 60
 color: red
