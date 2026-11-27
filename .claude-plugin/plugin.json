@@ -1,6 +1,6 @@
 {
 	"name": "mv-skills",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "Claude Code skills for Mobile Vikings processes: Jira, Confluence and the FE board.",
 	"license": "UNLICENSED"
 }
