@@ -43,7 +43,7 @@ id | what | source | settled by
 1. **Context.** Start one `mv-skills:start-ticket-context` subagent with the ticket key. It reads the ticket, the parent FEAT, the FEAT's requirements page, the PP, the PP's requirements pages and any sibling FEAT that the ticket names. Write its context sheet under Context. Put each item under "Open" and "Conflicts" of the sheet in the list of open items.
    - If the session has no Atlassian tools, ask the user to paste the ticket text and the requirements. Go on with that.
    - If the ticket has no parent, the context is the ticket alone. Say so to the user.
-   - Tell the user in at most five lines: the project goal, the sources that were read, the sources that were skipped, and the number of open items and conflicts.
+   - Before step 2, tell the user in at most five lines: the project goal, the sources that were read, the sources that were skipped, and the number of open items and conflicts.
 2. **Code map.** Use the base branch as the remote has it, such as `origin/main`, as the base ref. Fetch it first with the project's version-control tool.
    - Group the acceptance criteria that touch the same screen or unit.
    - With one or two criteria, map them yourself, with the method of the `start-ticket-scout` agent.
@@ -54,7 +54,7 @@ id | what | source | settled by
 4. **Spec.** Write the spec under Spec. Give each line its source: a ticket key, a page title, a `path:line` or a grill decision.
    - Goal: what the ticket adds to the project goal, in one or two sentences.
    - In scope, and out of scope.
-   - Behaviors: one per line, each as an input and an expected result, smallest first. Each behavior names its acceptance criterion. These are the cycles for `tdd`.
+   - Behaviors: one per line, each as an input and an expected result, smallest first. Each behavior names its acceptance criterion. These are the cycles for `tdd`. Mark a behavior as a guard when it passes before the change, because it protects behavior that must not change. A guard gets no cycle.
    - Approach: the landing points and the pattern to copy, per behavior.
    - Dependencies: backend fields, other teams, feature flags and translation keys that do not exist yet.
    - Decisions: from the grill, each with its answer.
@@ -64,7 +64,7 @@ id | what | source | settled by
 
    With `--plan-only`, stop here. Give the record path.
 5. **Branch.** Create a branch from the base branch with the project's version-control tool. Name it `<ticket key>/<short description>` in kebab case, unless the project's contributor guide names another convention. Do not move or change another branch.
-6. **Build.** Load the `coding-skills:tdd` skill. Give it the behaviors in order, each with its landing point and example spec from the code map, and the record path. Its rules apply from here.
+6. **Build.** Load the `coding-skills:tdd` skill. Give it the behaviors in order, each with its landing point and example spec from the code map, the guards marked as guards, and the record path. Its rules apply from here.
 
 After `tdd`, name the `coding-skills:ready` skill as the next step. Give the record path.
 
