@@ -1,6 +1,6 @@
 ---
 name: start-ticket-context
-description: Reads an FE ticket and its project context for the start-ticket skill - the parent FEAT, its Confluence requirements page, the PP linked with "is feature of", and the PP's requirements pages. Give it the ticket key. It returns a context sheet with the acceptance criteria verbatim, the scope, the decisions, the TBC items, the conflicts and each source. It is read-only. It never creates, edits, links, comments on or transitions anything.
+description: Reads an FE ticket and its project context for the start-ticket skill - the parent FEAT, its Confluence requirements page, the PP linked with "is feature of", the PP's requirements pages, and for a Bug the issue it solves. Give it the ticket key. It returns a context sheet with the acceptance criteria verbatim, the scope, the decisions, the TBC items, the conflicts and each source. It is read-only. It never creates, edits, links, comments on or transitions anything.
 tools: ToolSearch, mcp__claude_ai_Atlassian__getJiraIssue, mcp__claude_ai_Atlassian__getJiraIssueRemoteIssueLinks, mcp__claude_ai_Atlassian__searchJiraIssuesUsingJql, mcp__claude_ai_Atlassian__getConfluencePage, mcp__claude_ai_Atlassian__getConfluencePageDescendants, mcp__claude_ai_Atlassian__searchConfluenceUsingCql
 model: sonnet
 effort: high
@@ -27,7 +27,10 @@ already knows.
 
 1. **The ticket.** Read it with its links, its remote links and its
    parent. Copy the summary, the description and the acceptance criteria
-   verbatim.
+   verbatim. For a Bug, also read each issue that the ticket links with
+   "solves", such as an INC incident. It often holds the report, the
+   affected parameters and the steps to reproduce. Quote those parts under
+   Ticket, with the key as the source.
 2. **The FEAT.** If the parent is a FEAT epic, read it. Its summary
    usually starts with `PP-xxxx:`. Its description has a `## Requirements`
    section with a link to a Confluence page named "FEAT-xxxx ...". Read
