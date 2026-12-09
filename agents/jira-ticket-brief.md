@@ -49,6 +49,12 @@ call that uses it fails.
   sentence on why.
 - Sentry: self-hosted at `sentry.mobilevikings.be`, organization
   `mobilevikings`, app project `mv-app`.
+- Sentry links: write every Sentry issue id in a draft as a Markdown link
+  with the short id as its text, for example
+  `[MV-WEB-VUE-D5A](https://sentry.mobilevikings.be/organizations/mobilevikings/issues/MV-WEB-VUE-D5A/)`.
+  Link a single event to
+  `https://sentry.mobilevikings.be/organizations/mobilevikings/issues/<short id>/events/<event id>/`.
+  Use the URL that a tool result gives when it gives one.
 
 ## Method
 
